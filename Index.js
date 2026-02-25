@@ -17,8 +17,8 @@ let tasks = [
     }
 ];
 
-app.get('/', (req, res) => {
-    res.send("Server Task Manager API Running");
+app.get('/tasks', (req, res) => {
+    res.json(tasks);
 });
 
 app.listen(port, () => {
