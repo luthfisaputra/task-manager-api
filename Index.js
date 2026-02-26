@@ -33,6 +33,35 @@ app.post('/tasks', (req, res) => {
     res.status(200).json(newTask);
 });
 
+app.put('/tasks/:id', (req, res) => {
+    const taskId = parseInt(req.params.id);
+    const task = tasks.find(t => t.id === taskId);
+
+    if (!task) {
+        return res.status(404).json({
+            message: "Tugas tidak ditemukan"
+        });
+    }
+
+    task.title = req.body.title || task.title;
+    if (req.body.complete !== undefined) {
+        task.complete = req.body.complete;
+    }
+
+    res.json(task);
+});
+
+app.delete('/tasks/:id', (req, res) => {
+    const taskId = parseInt(req.params.id);
+    const taskIndex = tasks.findIndex(t => t.id === taskId);
+
+    if (taskIndex === -1) {
+        return res.status(404).json({
+            message: "Tugas berhasil dihapus"
+        })
+    }
+});
+
 app.listen(port, () => {
     console.log(`Server running in http://localhost:${port}`);
 })
